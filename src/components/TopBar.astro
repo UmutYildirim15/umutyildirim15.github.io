@@ -1,32 +1,51 @@
 ---
 import { site } from '../content/site';
+import { getLocalizedPath, locales, type SiteCopy } from '../content/i18n';
 
 interface Props {
-  isSubpage?: boolean;
+  copy: SiteCopy;
+  route?: 'home' | 'thesis' | '404';
 }
 
-const { isSubpage = false } = Astro.props;
-const prefix = isSubpage ? '/' : '';
+const { copy, route = 'home' } = Astro.props;
+const homeHref = getLocalizedPath(copy.locale, 'home');
+const prefix = route === 'home' ? '' : homeHref;
+const switchRoute = route === 'thesis' ? 'thesis' : 'home';
 ---
 
 <header class="topbar">
   <div class="container topbar-inner">
-    <a class="topbar-brand" href={isSubpage ? '/' : '#top'}>
+    <a class="topbar-brand" href={route === 'home' ? '#top' : homeHref}>
       <span class="brand-mark" aria-hidden="true"></span>
       <span>{site.name}</span>
     </a>
 
-    <nav class="topbar-nav" aria-label="Primary">
-      <a href={`${prefix}#thesis`}>Thesis</a>
-      <a href={`${prefix}#experience`}>Road</a>
-      <a href={`${prefix}#education`}>Education</a>
-      <a href={`${prefix}#projects`}>Projects</a>
-      <a href={`${prefix}#skills`}>Skills</a>
-      <a href={`${prefix}#contact`}>Contact</a>
+    <nav class="topbar-nav" aria-label={copy.ui.navAria}>
+      <a href={`${prefix}#now`}>{copy.nav.now}</a>
+      <a href={`${prefix}#thesis`}>{copy.nav.thesis}</a>
+      <a href={`${prefix}#experience`}>{copy.nav.road}</a>
+      <a href={`${prefix}#education`}>{copy.nav.education}</a>
+      <a href={`${prefix}#projects`}>{copy.nav.projects}</a>
+      <a href={`${prefix}#skills`}>{copy.nav.skills}</a>
+      <a href={`${prefix}#contact`}>{copy.nav.contact}</a>
     </nav>
 
     <div class="topbar-controls">
-      <div class="mode-switch" role="group" aria-label="Perception view mode">
+      <nav class="lang-switch" aria-label={copy.ui.langAria}>
+        {locales.map((loc) => (
+          <a
+            class:list={['lang-link', loc === copy.locale && 'is-active']}
+            href={getLocalizedPath(loc, switchRoute)}
+            hreflang={loc}
+            data-lang-choice={loc}
+            aria-current={loc === copy.locale ? 'page' : undefined}
+          >
+            {loc.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mode-switch" role="group" aria-label={copy.ui.modeAria}>
         <button type="button" class="mode-btn" data-set-mode="human" aria-pressed="true">
           <span class="mode-key" aria-hidden="true">1</span>
           <span>Human</span>
@@ -45,20 +64,20 @@ const prefix = isSubpage ? '/' : '';
         type="button"
         class="theme-toggle"
         id="theme-toggle"
-        aria-label="Toggle day or night driving mode"
-        title="Toggle day / night driving mode"
+        aria-label={copy.ui.themeToggleToNight}
+        title={copy.ui.themeToggleToNight}
       >
-        <span data-theme-label>Night</span>
+        <span data-theme-label>{copy.ui.themeNightLabel}</span>
       </button>
     </div>
   </div>
 
-  <div class="depth-legend" id="depth-legend" aria-label="Depth mode time scale">
+  <div class="depth-legend" id="depth-legend" aria-label={copy.ui.depthLegendTitle}>
     <div class="container depth-legend-inner">
-      <span class="depth-legend-title">DEPTH = TIME</span>
-      <span class="depth-legend-end">NEAR · 2026</span>
+      <span class="depth-legend-title">{copy.ui.depthLegendTitle}</span>
+      <span class="depth-legend-end">{copy.ui.depthNear}</span>
       <div class="depth-ramp" aria-hidden="true"></div>
-      <span class="depth-legend-end">FAR · 2019</span>
+      <span class="depth-legend-end">{copy.ui.depthFar}</span>
       <span class="depth-legend-ticks" aria-hidden="true">2026 · 2025 · 2024 · 2023 · 2022 · 2019</span>
     </div>
   </div>

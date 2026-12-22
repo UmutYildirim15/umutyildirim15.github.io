@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from './TopBar.astro';
+import Hero from './Hero.astro';
+import NowSection from './NowSection.astro';
+import ThesisSection from './ThesisSection.astro';
+import ExperienceRoad from './ExperienceRoad.astro';
+import EducationSection from './EducationSection.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import SkillsSection from './SkillsSection.astro';
+import ContactSection from './ContactSection.astro';
+import DistanceRuler from './DistanceRuler.astro';
+import { site } from '../content/site';
+import { getCopy, getLocalizedPath, type Locale } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const canonical = `${site.url}${getLocalizedPath(locale, 'home')}`;
+---
+
+<BaseLayout
+  locale={locale}
+  route="home"
+  title={copy.meta.homeTitle}
+  description={copy.meta.homeDescription}
+  canonical={canonical}
+>
+  <TopBar copy={copy} route="home" />
+  <DistanceRuler copy={copy} />
+  <main id="main-content">
+    <Hero copy={copy} />
+    <NowSection copy={copy} />
+    <ThesisSection copy={copy} />
+    <ExperienceRoad copy={copy} />
+    <EducationSection copy={copy} />
+    <ProjectsSection copy={copy} />
+    <SkillsSection copy={copy} />
+    <ContactSection copy={copy} />
+  </main>
+</BaseLayout>
+
+<script>
+  import { initRoadAndRuler } from '../scripts/roadTrack';
+  initRoadAndRuler();
+</script>

@@ -1,0 +1,45 @@
+---
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section
+  class="section section-now"
+  id="now"
+  data-ruler-year="2026"
+  data-ruler-label={copy.ruler.now}
+  aria-labelledby="now-heading"
+>
+  <div class="container">
+    <div class="now-sign" data-detect="status" data-depth="near">
+      <div class="now-sign-bar">
+        <span class="now-sign-kicker">
+          <span class="now-dot" aria-hidden="true"></span>
+          <span>{copy.now.kicker}</span>
+        </span>
+        <span class="now-status-pill">{copy.now.statusTag}</span>
+      </div>
+
+      <div class="now-sign-body">
+        <h2 id="now-heading" class="sr-only">{copy.now.heading}</h2>
+        <p class="now-copy">
+          {copy.now.bodyBeforeLink}
+          <a class="now-link" href="#contact">{copy.now.linkText}</a>
+          {copy.now.bodyAfterLink}
+        </p>
+
+        <div class="now-lang-row">
+          <span class="now-lang-label">{copy.now.languagesLabel}</span>
+          <span class="now-lang-val">{copy.now.languagesValue}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

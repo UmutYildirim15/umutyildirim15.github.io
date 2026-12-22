@@ -1,99 +1,80 @@
 ---
+import type { SiteCopy } from '../content/i18n';
+
 interface Props {
+  copy: SiteCopy;
   idPrefix?: string;
 }
 
-const { idPrefix = 'split' } = Astro.props;
+const { copy, idPrefix = 'split' } = Astro.props;
 ---
 
 <figure class="split-card" data-detect="illustration" data-depth="near">
   <div class="split-head">
-    <span class="fps-panel-title">Camera vs. Segmentation Split</span>
-    <span class="split-hint">Drag handle or use ← / →</span>
+    <span class="fps-panel-title">{copy.thesis.splitTitle}</span>
+    <span class="split-hint">{copy.thesis.splitHint}</span>
   </div>
 
   <div class="split-stage" data-split-stage>
-    <!-- Base layer: Semantic segmentation colours -->
     <svg
       class="split-svg split-svg-seg"
       viewBox="0 0 640 340"
       role="img"
-      aria-label="Illustrated street scene showing semantic segmentation regions for road, sidewalk, sign, and pedestrians"
+      aria-label={copy.thesis.splitCaption}
     >
-      <!-- Sky & skyline (background class) -->
       <rect x="0" y="0" width="640" height="122" fill="#2A3A4A" />
       <rect x="28" y="64" width="68" height="58" fill="#3B4F63" />
       <rect x="112" y="42" width="54" height="80" fill="#3B4F63" />
       <rect x="180" y="76" width="62" height="46" fill="#3B4F63" />
       <rect x="418" y="54" width="64" height="68" fill="#3B4F63" />
       <rect x="496" y="34" width="76" height="88" fill="#3B4F63" />
-      <!-- Sidewalks (sidewalk class) -->
       <rect x="0" y="122" width="640" height="218" fill="#2D8C7D" />
-      <!-- Road (road class) -->
       <polygon points="84,340 282,122 358,122 556,340" fill="#3A3D7A" />
-      <!-- Crosswalk & dashes (marking class) -->
       <polygon points="315,142 325,142 327,168 313,168" fill="#7AD151" />
       <polygon points="312,194 328,194 331,232 309,232" fill="#7AD151" />
       <polygon points="308,266 332,266 336,318 304,318" fill="#7AD151" />
-      <!-- Roadside sign (sign class) -->
       <rect x="488" y="148" width="5" height="92" fill="#E57A3C" />
       <rect x="466" y="126" width="48" height="28" fill="#E57A3C" stroke="#111315" stroke-width="2" />
-      <!-- Far pedestrian (pedestrian class) -->
       <circle cx="242" cy="144" r="6" fill="#F2B705" />
       <rect x="235" y="151" width="14" height="24" fill="#F2B705" />
       <rect x="236" y="175" width="5" height="19" fill="#F2B705" />
       <rect x="243" y="175" width="5" height="19" fill="#F2B705" />
-      <!-- Near left pedestrian (pedestrian class) -->
       <circle cx="148" cy="186" r="12" fill="#F2B705" />
       <rect x="134" y="200" width="28" height="48" fill="#F2B705" />
       <rect x="137" y="248" width="9" height="40" fill="#F2B705" />
       <rect x="150" y="248" width="9" height="40" fill="#F2B705" />
-      <!-- Mid right pedestrian (pedestrian class) -->
       <circle cx="430" cy="166" r="9" fill="#F2B705" />
       <rect x="420" y="177" width="20" height="36" fill="#F2B705" />
       <rect x="422" y="213" width="6.5" height="29" fill="#F2B705" />
       <rect x="431.5" y="213" width="6.5" height="29" fill="#F2B705" />
     </svg>
 
-    <!-- Overlay layer: Camera view (clipped by --split) -->
     <div class="split-clip" data-split-clip>
-      <svg
-        class="split-svg split-svg-cam"
-        viewBox="0 0 640 340"
-        aria-hidden="true"
-      >
-        <!-- Sky & skyline -->
+      <svg class="split-svg split-svg-cam" viewBox="0 0 640 340" aria-hidden="true">
         <rect x="0" y="0" width="640" height="122" fill="#E6E2D6" />
         <rect x="28" y="64" width="68" height="58" fill="#CDC8BC" />
         <rect x="112" y="42" width="54" height="80" fill="#C4BFB2" />
         <rect x="180" y="76" width="62" height="46" fill="#D2CDC1" />
         <rect x="418" y="54" width="64" height="68" fill="#C9C4B7" />
         <rect x="496" y="34" width="76" height="88" fill="#BEB9AC" />
-        <!-- Sidewalks -->
         <rect x="0" y="122" width="640" height="218" fill="#D6D1C4" />
-        <!-- Asphalt road -->
         <polygon points="84,340 282,122 358,122 556,340" fill="#23262A" />
         <line x1="84" y1="340" x2="282" y2="122" stroke="#F2F0E9" stroke-width="2.5" />
         <line x1="556" y1="340" x2="358" y2="122" stroke="#F2F0E9" stroke-width="2.5" />
-        <!-- Yellow lane dashes -->
         <polygon points="315,142 325,142 327,168 313,168" fill="#F2B705" />
         <polygon points="312,194 328,194 331,232 309,232" fill="#F2B705" />
         <polygon points="308,266 332,266 336,318 304,318" fill="#F2B705" />
-        <!-- Roadside sign -->
         <rect x="488" y="148" width="5" height="92" fill="#4A4E54" />
         <rect x="466" y="126" width="48" height="28" fill="#F2B705" stroke="#1B1D1F" stroke-width="2" />
-        <!-- Far pedestrian -->
         <circle cx="242" cy="144" r="6" fill="#1B1D1F" />
         <rect x="235" y="151" width="14" height="24" fill="#1B1D1F" />
         <rect x="236" y="175" width="5" height="19" fill="#1B1D1F" />
         <rect x="243" y="175" width="5" height="19" fill="#1B1D1F" />
-        <!-- Near left pedestrian -->
         <circle cx="148" cy="186" r="12" fill="#1B1D1F" />
         <rect x="134" y="200" width="28" height="48" fill="#1B1D1F" />
         <rect x="134" y="207" width="28" height="4" fill="#F2B705" />
         <rect x="137" y="248" width="9" height="40" fill="#1B1D1F" />
         <rect x="150" y="248" width="9" height="40" fill="#1B1D1F" />
-        <!-- Mid right pedestrian -->
         <circle cx="430" cy="166" r="9" fill="#1B1D1F" />
         <rect x="420" y="177" width="20" height="36" fill="#1B1D1F" />
         <rect x="420" y="182" width="20" height="3" fill="#F2B705" />
@@ -102,14 +83,14 @@ const { idPrefix = 'split' } = Astro.props;
       </svg>
     </div>
 
-    <span class="split-tag split-tag-left" aria-hidden="true">CAMERA VIEW</span>
-    <span class="split-tag split-tag-right" aria-hidden="true">SEGMENTATION</span>
+    <span class="split-tag split-tag-left" aria-hidden="true">{copy.thesis.splitCamera}</span>
+    <span class="split-tag split-tag-right" aria-hidden="true">{copy.thesis.splitSegmentation}</span>
 
     <div class="split-divider" data-split-divider aria-hidden="true">
       <span class="split-knob">⇆</span>
     </div>
 
-    <label class="sr-only" for={`${idPrefix}-range`}>Adjust camera and segmentation split position</label>
+    <label class="sr-only" for={`${idPrefix}-range`}>{copy.thesis.splitAria}</label>
     <input
       id={`${idPrefix}-range`}
       class="split-range"
@@ -118,20 +99,18 @@ const { idPrefix = 'split' } = Astro.props;
       max="95"
       value="50"
       data-split-range
-      aria-label="Camera vs segmentation split percentage"
+      aria-label={copy.thesis.splitAria}
     />
   </div>
 
-  <div class="split-legend" aria-label="Illustration segmentation colour key">
-    <span><i style="background:#3A3D7A"></i>Road</span>
-    <span><i style="background:#2D8C7D"></i>Sidewalk</span>
-    <span><i style="background:#F2B705"></i>Pedestrian</span>
-    <span><i style="background:#E57A3C"></i>Sign</span>
+  <div class="split-legend">
+    <span><i style="background:#3A3D7A"></i>{copy.thesis.splitLegend.road}</span>
+    <span><i style="background:#2D8C7D"></i>{copy.thesis.splitLegend.sidewalk}</span>
+    <span><i style="background:#F2B705"></i>{copy.thesis.splitLegend.pedestrian}</span>
+    <span><i style="background:#E57A3C"></i>{copy.thesis.splitLegend.sign}</span>
   </div>
 
-  <figcaption class="fps-caption">
-    Illustration only — a schematic street scene contrasting raw camera view with semantic segmentation regions, not actual model output.
-  </figcaption>
+  <figcaption class="fps-caption">{copy.thesis.splitCaption}</figcaption>
 </figure>
 
 <script>

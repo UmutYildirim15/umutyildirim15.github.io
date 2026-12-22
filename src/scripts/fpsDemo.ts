@@ -27,7 +27,9 @@ export function initFpsDemo(): void {
 
   function setButtonState(): void {
     if (!toggleBtn) return;
-    toggleBtn.textContent = playing ? 'Pause' : 'Play';
+    const pauseLabel = toggleBtn.dataset.labelPause ?? 'Pause';
+    const playLabel = toggleBtn.dataset.labelPlay ?? 'Play';
+    toggleBtn.textContent = playing ? pauseLabel : playLabel;
     toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
 

@@ -1,56 +1,71 @@
 ---
 import { thesis } from '../content/thesis';
+import { getLocalizedPath, type SiteCopy } from '../content/i18n';
 import ThesisSplitIllustration from './ThesisSplitIllustration.astro';
 
-const baselineMs = (1000 / thesis.baselineFps).toFixed(1);
-const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1);
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const thesisHref = getLocalizedPath(copy.locale, 'thesis');
+const sep = copy.locale === 'en' ? '.' : ',';
+const baselineFpsStr = String(thesis.baselineFps).replace('.', sep);
+const baselineMs = (1000 / thesis.baselineFps).toFixed(1).replace('.', sep);
+const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1).replace('.', sep);
 ---
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section" id="thesis" data-ruler-year="2026" data-ruler-label="Thesis" aria-labelledby="thesis-heading">
+<section
+  class="section"
+  id="thesis"
+  data-ruler-year="2026"
+  data-ruler-label={copy.ruler.thesis}
+  aria-labelledby="thesis-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">01 · MSc Thesis Case Study</span>
-        <h2 id="thesis-heading" class="section-title">{thesis.modelName}: Real-Time ADAS Perception</h2>
+        <span class="section-kicker">{copy.thesis.kicker}</span>
+        <h2 id="thesis-heading" class="section-title">{copy.thesis.heading}</h2>
       </div>
-      <span class="section-meta">{thesis.institution} · {thesis.period}</span>
+      <span class="section-meta">{copy.thesis.institution} · {copy.thesis.period}</span>
     </header>
 
     <div class="thesis-layout">
       <article class="thesis-card" data-detect="thesis" data-depth="near">
         <div class="thesis-meta-row">
-          <span>{thesis.subtitle}</span>
-          <span>{thesis.location}</span>
-          <span>{thesis.status}</span>
+          <span>{copy.thesis.subtitle}</span>
+          <span>{copy.thesis.location}</span>
+          <span>{copy.thesis.status}</span>
         </div>
 
-        <h3 class="thesis-title">{thesis.title}</h3>
+        <h3 class="thesis-title">{copy.thesis.officialTitle}</h3>
 
         <dl class="thesis-dl">
           <div class="thesis-dl-item">
-            <dt>Problem</dt>
-            <dd>{thesis.problem}</dd>
+            <dt>{copy.thesis.problemLabel}</dt>
+            <dd>{copy.thesis.problem}</dd>
           </div>
           <div class="thesis-dl-item">
-            <dt>Approach</dt>
-            <dd>{thesis.approach}</dd>
+            <dt>{copy.thesis.approachLabel}</dt>
+            <dd>{copy.thesis.approach}</dd>
           </div>
           <div class="thesis-dl-item is-result">
-            <dt>Result</dt>
-            <dd>{thesis.result}</dd>
+            <dt>{copy.thesis.resultLabel}</dt>
+            <dd>{copy.thesis.result}</dd>
           </div>
         </dl>
 
-        <div class="tag-row" aria-label="Thesis technologies">
-          {thesis.tags.map((tag) => (
+        <div class="tag-row">
+          {copy.thesis.tags.map((tag) => (
             <span class="tag">{tag}</span>
           ))}
         </div>
 
-        <div class="thesis-metrics" aria-label="Key thesis metrics">
-          {thesis.metrics.map((metric) => (
+        <div class="thesis-metrics">
+          {copy.thesis.metrics.map((metric) => (
             <div>
               <div class="metric-value">{metric.value}</div>
               <div class="metric-label">{metric.label}</div>
@@ -59,25 +74,39 @@ const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1);
         </div>
 
         <div class="thesis-cta-row">
-          <a class="btn-primary" href="/thesis">Read full thesis page →</a>
+          <a class="btn-primary" href={thesisHref}>{copy.ui.openThesisPage}</a>
         </div>
       </article>
 
       <div class="thesis-visuals">
-        <aside class="fps-panel" data-detect="benchmark" data-depth="near" aria-label="Before and after frame rate comparison">
+        <aside
+          class="fps-panel"
+          data-detect="benchmark"
+          data-depth="near"
+          aria-label={copy.thesis.fpsTitle}
+        >
           <div class="fps-panel-head">
-            <span class="fps-panel-title">Frame-Rate Comparison</span>
+            <span class="fps-panel-title">{copy.thesis.fpsTitle}</span>
             <div class="fps-controls">
-              <button type="button" class="fps-btn" id="fps-toggle" aria-pressed="true">Pause</button>
-              <button type="button" class="fps-btn" id="fps-reset">Reset</button>
+              <button
+                type="button"
+                class="fps-btn"
+                id="fps-toggle"
+                data-label-pause={copy.thesis.fpsPause}
+                data-label-play={copy.thesis.fpsPlay}
+                aria-pressed="true"
+              >
+                {copy.thesis.fpsPause}
+              </button>
+              <button type="button" class="fps-btn" id="fps-reset">{copy.thesis.fpsReset}</button>
             </div>
           </div>
 
           <div class="fps-tracks">
             <div>
               <div class="fps-track-label">
-                <span class="fps-track-name">Baseline</span>
-                <span class="fps-track-rate">{thesis.baselineFps} FPS · {baselineMs} ms/frame</span>
+                <span class="fps-track-name">{copy.thesis.fpsBaselineLabel}</span>
+                <span class="fps-track-rate">{baselineFpsStr} {copy.thesis.fpsUnit} · {baselineMs} {copy.thesis.fpsMsUnit}</span>
               </div>
               <div class="fps-lane" id="fps-lane-baseline">
                 <div class="fps-dot" id="fps-dot-baseline" aria-hidden="true"></div>
@@ -86,8 +115,8 @@ const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1);
 
             <div>
               <div class="fps-track-label">
-                <span class="fps-track-name">{thesis.modelName} ({thesis.hardware})</span>
-                <span class="fps-track-rate">{thesis.optimizedFps} FPS · {optimizedMs} ms/frame</span>
+                <span class="fps-track-name">{copy.thesis.fpsSgdaLabel}</span>
+                <span class="fps-track-rate">{thesis.optimizedFps} {copy.thesis.fpsUnit} · {optimizedMs} {copy.thesis.fpsMsUnit}</span>
               </div>
               <div class="fps-lane" id="fps-lane-sgda">
                 <div class="fps-dot is-sgda" id="fps-dot-sgda" aria-hidden="true"></div>
@@ -95,13 +124,10 @@ const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1);
             </div>
           </div>
 
-          <p class="fps-caption">
-            Both markers travel at the same road speed. The top marker updates at {thesis.baselineFps} frames per second;
-            the bottom marker updates at {thesis.optimizedFps} frames per second with comparable accuracy ({thesis.accuracy}).
-          </p>
+          <p class="fps-caption">{copy.thesis.fpsCaption}</p>
         </aside>
 
-        <ThesisSplitIllustration idPrefix="home-split" />
+        <ThesisSplitIllustration copy={copy} idPrefix="home-split" />
       </div>
     </div>
   </div>

@@ -1,5 +1,12 @@
 ---
-import { educationItems } from '../content/education';
+import { getLocalizedPath, type SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const thesisHref = getLocalizedPath(copy.locale, 'thesis');
 
 function getDepthBucket(year: number): string {
   if (year >= 2026) return 'near';
@@ -12,18 +19,24 @@ function getDepthBucket(year: number): string {
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section" id="education" data-ruler-year="2019–2026" data-ruler-label="Education" aria-labelledby="education-heading">
+<section
+  class="section"
+  id="education"
+  data-ruler-year="2019–2026"
+  data-ruler-label={copy.ruler.education}
+  aria-labelledby="education-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">03 · Education</span>
-        <h2 id="education-heading" class="section-title">Academic Background</h2>
+        <span class="section-kicker">{copy.education.kicker}</span>
+        <h2 id="education-heading" class="section-title">{copy.education.heading}</h2>
       </div>
-      <span class="section-meta">Milan · Ankara</span>
+      <span class="section-meta">{copy.education.meta}</span>
     </header>
 
     <div class="education-grid">
-      {educationItems.map((edu) => (
+      {copy.education.items.map((edu) => (
         <article
           class="education-card"
           data-detect="education"
@@ -34,12 +47,27 @@ function getDepthBucket(year: number): string {
             <span class="road-period">{edu.period}</span>
           </div>
 
-          <h3 class="education-degree">{edu.degree}</h3>
-          <p class="education-inst">{edu.institution}</p>
+          <div class="education-head-row">
+            <div class="edu-logo-wrap">
+              <img
+                src={edu.logoSrc}
+                alt={edu.logoAlt}
+                width="48"
+                height="48"
+                class="edu-logo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h3 class="education-degree">{edu.degree}</h3>
+              <p class="education-inst">{edu.institution}</p>
+            </div>
+          </div>
 
           {edu.thesisTitle && (
             <p class="education-thesis">
-              <strong>Thesis:</strong> {edu.thesisTitle}
+              <strong>{edu.thesisLabel}</strong> {edu.thesisTitle}
             </p>
           )}
 
@@ -49,13 +77,18 @@ function getDepthBucket(year: number): string {
             ))}
           </ul>
 
-          {edu.thesisHref && (
+          {edu.thesisCta && (
             <p class="education-link-wrap">
-              <a class="btn-secondary" href={edu.thesisHref}>Read thesis case study →</a>
+              <a class="btn-secondary" href={thesisHref}>{edu.thesisCta}</a>
             </p>
           )}
         </article>
       ))}
+    </div>
+
+    <div class="languages-bar" data-detect="skill" data-depth="near">
+      <span class="section-kicker">{copy.education.languagesLabel}</span>
+      <p class="languages-inline">{copy.education.languagesValue}</p>
     </div>
   </div>
 </section>

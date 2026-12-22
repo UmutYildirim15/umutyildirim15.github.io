@@ -1,6 +1,12 @@
 ---
-import { featuredProjects, additionalProjects } from '../content/projects';
+import type { SiteCopy } from '../content/i18n';
 import OffMainRoad from './OffMainRoad.astro';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
 
 function getDepthBucket(year: number): string {
   if (year >= 2026) return 'near';
@@ -13,17 +19,23 @@ function getDepthBucket(year: number): string {
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section" id="projects" data-ruler-year="2024–2025" data-ruler-label="Projects" aria-labelledby="projects-heading">
+<section
+  class="section"
+  id="projects"
+  data-ruler-year="2024–2025"
+  data-ruler-label={copy.ruler.projects}
+  aria-labelledby="projects-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">04 · Shipped Projects</span>
-        <h2 id="projects-heading" class="section-title">Released Software &amp; Systems</h2>
+        <span class="section-kicker">{copy.projects.kicker}</span>
+        <h2 id="projects-heading" class="section-title">{copy.projects.heading}</h2>
       </div>
     </header>
 
     <div class="featured-projects">
-      {featuredProjects.map((project) => (
+      {copy.projects.featured.map((project) => (
         <article
           class="project-featured project-interactive"
           data-detect="project"
@@ -67,11 +79,26 @@ function getDepthBucket(year: number): string {
           </div>
 
           <div>
-            <div class="tag-row" aria-label={`${project.name} stack`}>
+            {project.screenshotSrc && (
+              <div class:list={['project-shot-wrap', project.screenshotPortrait && 'is-portrait']}>
+                <img
+                  src={project.screenshotSrc}
+                  alt={project.screenshotAlt ?? project.name}
+                  width={project.screenshotPortrait ? 560 : 720}
+                  height={project.screenshotPortrait ? 420 : 450}
+                  class="project-shot"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+
+            <div class="tag-row">
               {project.stack.map((tech) => (
                 <span class="tag">{tech}</span>
               ))}
             </div>
+
             {project.href && (
               <p class="project-link-wrap">
                 <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
@@ -84,9 +111,9 @@ function getDepthBucket(year: number): string {
       ))}
     </div>
 
-    <h3 class="compact-projects-head">More Builds</h3>
+    <h3 class="compact-projects-head">{copy.projects.moreBuildsHeading}</h3>
     <ul class="compact-list">
-      {additionalProjects.map((project) => (
+      {copy.projects.additional.map((project) => (
         <li
           class="compact-row project-interactive"
           data-detect="project"
@@ -130,14 +157,34 @@ function getDepthBucket(year: number): string {
             </div>
           </div>
 
-          <div>
+          <div class="compact-body-col">
             <p class="compact-desc">{project.summary}</p>
-            <div class="tag-row" aria-label={`${project.name} stack`}>
+            <div class="tag-row">
               {project.stack.map((tech) => (
                 <span class="tag">{tech}</span>
               ))}
             </div>
-            {project.href && (
+            {project.screenshotSrc && (
+              <div class="compact-shot-row">
+                <div class="compact-shot-wrap">
+                  <img
+                    src={project.screenshotSrc}
+                    alt={project.screenshotAlt ?? project.name}
+                    width="720"
+                    height="405"
+                    class="project-shot"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                {project.href && (
+                  <a class="btn-secondary" href={project.href} target="_blank" rel="noopener noreferrer">
+                    {project.linkLabel} →
+                  </a>
+                )}
+              </div>
+            )}
+            {!project.screenshotSrc && project.href && (
               <p class="project-link-wrap">
                 <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
                   {project.linkLabel} →
@@ -149,12 +196,11 @@ function getDepthBucket(year: number): string {
       ))}
     </ul>
 
-    <OffMainRoad />
+    <OffMainRoad copy={copy} />
   </div>
 </section>
 
 <script>
-  // Support tap-to-animate on touch devices without blocking link clicks
   const cards = document.querySelectorAll<HTMLElement>('[data-anim-card]');
   cards.forEach((card) => {
     card.addEventListener('pointerdown', (e) => {

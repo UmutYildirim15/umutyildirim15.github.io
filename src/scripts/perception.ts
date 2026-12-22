@@ -4,6 +4,7 @@ export type ThemeMode = 'day' | 'night';
 const MODE_KEY = 'perception-mode';
 const THEME_KEY = 'perception-theme';
 const INTRO_KEY = 'perception-intro-seen';
+const LANG_KEY = 'perception-lang';
 const SCAN_DURATION_MS = 480;
 const SCAN_SWITCH_MS = 160;
 const INTRO_DURATION_MS = 1050;
@@ -31,28 +32,35 @@ function updateModeUI(mode: PerceptionMode): void {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
+  const modePrefix = document.body.dataset.modePrefix ?? 'MODE:';
+  const announcePrefix = document.body.dataset.announcePrefix ?? 'View mode set to';
+
   const readout = document.getElementById('road-mode-readout');
   if (readout) {
-    readout.textContent = `MODE: ${mode.toUpperCase()}`;
+    readout.textContent = `${modePrefix} ${mode.toUpperCase()}`;
   }
 
   const live = document.getElementById('mode-live');
   if (live) {
-    live.textContent = `View mode set to ${mode}`;
+    live.textContent = `${announcePrefix} ${mode}`;
   }
 }
 
 function updateThemeUI(theme: ThemeMode): void {
+  const dayLabel = document.body.dataset.labelDay ?? 'Day';
+  const nightLabel = document.body.dataset.labelNight ?? 'Night';
+  const ariaDay = document.body.dataset.ariaDay ?? 'Switch to day palette';
+  const ariaNight = document.body.dataset.ariaNight ?? 'Switch to night palette';
+
   const label = document.querySelector<HTMLElement>('[data-theme-label]');
   if (label) {
-    label.textContent = theme === 'night' ? 'Day' : 'Night';
+    label.textContent = theme === 'night' ? dayLabel : nightLabel;
   }
   const toggle = document.getElementById('theme-toggle');
   if (toggle) {
-    toggle.setAttribute(
-      'aria-label',
-      theme === 'night' ? 'Switch to day palette' : 'Switch to night palette'
-    );
+    const nextAria = theme === 'night' ? ariaDay : ariaNight;
+    toggle.setAttribute('aria-label', nextAria);
+    toggle.setAttribute('title', nextAria);
   }
 }
 
@@ -113,6 +121,20 @@ export function initPerceptionControls(): void {
       const target = btn.dataset.setMode as PerceptionMode | undefined;
       if (target === 'human' || target === 'detect' || target === 'depth') {
         setPerceptionMode(target, true);
+      }
+    });
+  });
+
+  const langLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
+  langLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const choice = link.dataset.langChoice;
+      if (choice) {
+        try {
+          localStorage.setItem(LANG_KEY, choice);
+        } catch {
+          // Ignore storage errors
+        }
       }
     });
   });

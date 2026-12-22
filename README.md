@@ -2,22 +2,23 @@
 
 Personal website of Umut Yıldırım, Computer Engineer working on AI and full-stack systems.
 
-## View modes
+## Features
 
-The site includes three view modes inspired by my MSc thesis on real-time pedestrian detection and monocular distance estimation for ADAS. You can switch between them using the top bar or keys `1`, `2`, and `3`:
-
-- **Human (`1`)**: clean editorial layout.
-- **Detect (`2`)**: bounding-box overlay labelling content blocks and hero road elements by class.
-- **Depth (`3`)**: distance-as-time colour ramp recolouring sections from recent work (warm) to earlier work (cool), with a year legend.
-
-A Day / Night toggle in the top bar switches between warm off-white and dark asphalt palettes, adding a pointer-guided headlight cone to the hero road scene at night.
+- **Three view modes (`1` / `2` / `3`)**:
+  - **Human**: clean editorial layout.
+  - **Detect**: bounding-box overlay labelling content blocks and hero road elements by class.
+  - **Depth**: distance-as-time colour ramp recolouring sections from recent work (warm) to earlier work (cool), with a year legend.
+- **Languages**: static routes in English (`/`), Turkish (`/tr/`), and Italian (`/it/`), including dedicated thesis pages (`/thesis`, `/tr/thesis`, `/it/thesis`).
+- **Day / Night driving palette**: switches between warm off-white and dark asphalt palettes, adding a pointer-guided headlight cone to the hero road scene at night.
+- **Thesis showcase**: interactive 6.72 vs. 45 FPS comparison, draggable camera/segmentation illustration, and SGDA-Net simulation demo video.
+- **Contact**: direct phone/email/social links with copy buttons plus a progressive-enhancement Web3Forms contact form and print stylesheet.
 
 ## Tech stack
 
-- [Astro](https://astro.build) (static output)
+- [Astro](https://astro.build) (static output with built-in i18n)
 - TypeScript (strict)
 - Plain CSS with custom properties
-- Vanilla TypeScript and Canvas 2D for interactive visuals
+- Vanilla TypeScript and Canvas 2D
 - Self-hosted Overpass and IBM Plex Mono fonts (`@fontsource`)
 
 ## Local development

@@ -1,0 +1,80 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .topbar,
+  .distance-ruler,
+  .road-stage,
+  .fps-panel,
+  .split-card,
+  .thesis-video-card,
+  .road-vehicle,
+  .copy-btn,
+  .contact-form-card,
+  .proj-anim,
+  .offroad-stage,
+  .intro-scan,
+  .scan-wipe,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .section,
+  .hero {
+    padding-block: 10pt;
+  }
+
+  .hero-grid,
+  .thesis-layout,
+  .thesis-page-grid,
+  .featured-projects,
+  .education-grid,
+  .skills-grid,
+  .offroad-grid,
+  .contact-grid {
+    display: block !important;
+  }
+
+  .thesis-card,
+  .road-stop,
+  .education-card,
+  .project-featured,
+  .skill-group,
+  .offroad-card,
+  .contact-panel,
+  .now-sign {
+    border: 1px solid #333 !important;
+    margin-bottom: 10pt;
+    padding: 8pt 10pt !important;
+    break-inside: avoid;
+  }
+
+  .hero-portrait-wrap {
+    width: 64px;
+    height: 64px;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    color: #333 !important;
+  }
+}

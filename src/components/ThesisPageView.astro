@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from './TopBar.astro';
+import ThesisSplitIllustration from './ThesisSplitIllustration.astro';
+import { thesis } from '../content/thesis';
+import { site } from '../content/site';
+import { getCopy, getLocalizedPath, type Locale } from '../content/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const homeHref = getLocalizedPath(locale, 'home');
+const canonical = `${site.url}${getLocalizedPath(locale, 'thesis')}`;
+
+const sep = locale === 'en' ? '.' : ',';
+const baselineFpsStr = String(thesis.baselineFps).replace('.', sep);
+const baselineMs = (1000 / thesis.baselineFps).toFixed(1).replace('.', sep);
+const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1).replace('.', sep);
+---
+
+<BaseLayout
+  locale={locale}
+  route="thesis"
+  title={copy.meta.thesisTitle}
+  description={copy.meta.thesisDescription}
+  canonical={canonical}
+>
+  <TopBar copy={copy} route="thesis" />
+
+  <main id="main-content" class="thesis-page">
+    <div class="container">
+      <p class="thesis-back">
+        <a href={homeHref}>{copy.ui.backToOverview}</a>
+      </p>
+
+      <header class="thesis-page-header" data-detect="thesis" data-depth="near">
+        <div class="thesis-meta-row">
+          <span>{copy.thesis.institution}</span>
+          <span>{copy.thesis.location}</span>
+          <span>{copy.thesis.period}</span>
+          <span>{copy.thesis.status}</span>
+        </div>
+        <h1 class="thesis-page-title">{copy.thesis.officialTitle}</h1>
+        <p class="thesis-page-sub">{copy.thesis.subtitle}</p>
+
+        <div class="thesis-metrics">
+          {copy.thesis.metrics.map((metric) => (
+            <div>
+              <div class="metric-value">{metric.value}</div>
+              <div class="metric-label">{metric.label} · {metric.detail}</div>
+            </div>
+          ))}
+        </div>
+
+        {thesis.resources.pdf.href && (
+          <div class="hero-actions" style="margin-top: 1.25rem;">
+            <a class="btn-primary" href={thesis.resources.pdf.href} target="_blank" rel="noopener noreferrer">
+              {copy.thesis.pdfButtonLabel} →
+            </a>
+          </div>
+        )}
+      </header>
+
+      <figure class="thesis-video-card" data-detect="demo" data-depth="near">
+        <div class="fps-panel-head">
+          <span class="fps-panel-title">{copy.thesis.videoTitle}</span>
+        </div>
+        <video
+          id="thesis-demo-video"
+          class="thesis-video"
+          controls
+          muted
+          playsinline
+          loop
+          preload="none"
+          poster="/media/thesis-poster.webp"
+          aria-label={copy.thesis.videoAria}
+        >
+          <source src="/media/thesis-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="fps-caption">{copy.thesis.videoCaption}</figcaption>
+      </figure>
+
+      <div class="thesis-page-grid">
+        <section class="thesis-card" data-detect="thesis" data-depth="near" aria-labelledby="tp-problem">
+          <h2 id="tp-problem" class="thesis-subhead">1. {copy.thesis.problemLabel}</h2>
+          <p>{copy.thesis.problem}</p>
+
+          <h2 class="thesis-subhead">{copy.thesis.approachPageHeading}</h2>
+          <p>{copy.thesis.approach}</p>
+
+          <h2 class="thesis-subhead">{copy.thesis.architectureHeading}</h2>
+          <p>{copy.thesis.architectureNote}</p>
+
+          <h2 class="thesis-subhead">4. {copy.thesis.resultLabel}</h2>
+          <p>{copy.thesis.result}</p>
+
+          <div class="tag-row" style="margin-top: 1.5rem;">
+            {copy.thesis.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </section>
+
+        <div class="thesis-visuals">
+          <aside class="fps-panel" data-detect="benchmark" data-depth="near" aria-label={copy.thesis.fpsTitle}>
+            <div class="fps-panel-head">
+              <span class="fps-panel-title">{copy.thesis.fpsTitle}</span>
+              <div class="fps-controls">
+                <button
+                  type="button"
+                  class="fps-btn"
+                  id="fps-toggle"
+                  data-label-pause={copy.thesis.fpsPause}
+                  data-label-play={copy.thesis.fpsPlay}
+                  aria-pressed="true"
+                >
+                  {copy.thesis.fpsPause}
+                </button>
+                <button type="button" class="fps-btn" id="fps-reset">{copy.thesis.fpsReset}</button>
+              </div>
+            </div>
+
+            <div class="fps-tracks">
+              <div>
+                <div class="fps-track-label">
+                  <span class="fps-track-name">{copy.thesis.fpsBaselineLabel}</span>
+                  <span class="fps-track-rate">{baselineFpsStr} {copy.thesis.fpsUnit} · {baselineMs} {copy.thesis.fpsMsUnit}</span>
+                </div>
+                <div class="fps-lane" id="fps-lane-baseline">
+                  <div class="fps-dot" id="fps-dot-baseline" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="fps-track-label">
+                  <span class="fps-track-name">{copy.thesis.fpsSgdaLabel}</span>
+                  <span class="fps-track-rate">{thesis.optimizedFps} {copy.thesis.fpsUnit} · {optimizedMs} {copy.thesis.fpsMsUnit}</span>
+                </div>
+                <div class="fps-lane" id="fps-lane-sgda">
+                  <div class="fps-dot is-sgda" id="fps-dot-sgda" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="fps-caption">{copy.thesis.fpsCaption}</p>
+          </aside>
+
+          <ThesisSplitIllustration copy={copy} idPrefix={`thesis-split-${locale}`} />
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import { initFpsDemo } from '../scripts/fpsDemo';
+  initFpsDemo();
+
+  const video = document.getElementById('thesis-demo-video') as HTMLVideoElement | null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video && !reducedMotion && 'IntersectionObserver' in window) {
+    let userPaused = false;
+    video.addEventListener('pause', () => {
+      if (video.currentTime > 0 && !video.ended) userPaused = true;
+    });
+    video.addEventListener('play', () => {
+      userPaused = false;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? false;
+        if (visible && !userPaused && video.muted) {
+          video.play().catch(() => {});
+        } else if (!visible && !video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(video);
+  }
+</script>

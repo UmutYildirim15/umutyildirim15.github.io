@@ -588,6 +588,8 @@ export function initRoadScene(): void {
     canvas.style.cursor = isPointInChicken(pointerCanvasX, pointerCanvasY) ? 'pointer' : 'default';
     if (reducedMotion) {
       render(performance.now());
+    } else {
+      startLoop();
     }
   });
 
@@ -644,6 +646,6 @@ export function initRoadScene(): void {
   window.addEventListener('resize', resize, { passive: true });
   window.requestAnimationFrame(() => {
     resize();
-    window.setTimeout(startLoop, 900);
+    window.setTimeout(startLoop, 1800);
   });
 }

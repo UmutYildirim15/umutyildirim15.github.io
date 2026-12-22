@@ -1,7 +1,14 @@
 ---
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
 ---
 
-<aside class="distance-ruler" id="distance-ruler" aria-label="Scroll distance ruler">
+<aside class="distance-ruler" id="distance-ruler" aria-label={copy.ruler.overview}>
   <div class="ruler-track" aria-hidden="true">
     <span class="ruler-tick"></span>
     <span class="ruler-tick is-major"></span>
@@ -16,6 +23,6 @@
   </div>
   <div class="ruler-readout">
     <span class="ruler-year" id="ruler-year">2026</span>
-    <span class="ruler-label" id="ruler-label">Overview</span>
+    <span class="ruler-label" id="ruler-label">{copy.ruler.overview}</span>
   </div>
 </aside>

@@ -9,20 +9,43 @@ import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/modes.css';
+import '../styles/print.css';
 import { site } from '../content/site';
+import { getCopy, getLocalizedPath, locales, type Locale } from '../content/i18n';
 
 interface Props {
+  locale?: Locale;
+  route?: 'home' | 'thesis' | '404';
   title: string;
   description: string;
   canonical: string;
 }
 
-const { title, description, canonical } = Astro.props;
+const { locale = 'en', route = 'home', title, description, canonical } = Astro.props;
+const copy = getCopy(locale);
 const ogImage = `${site.url}/og-image.png`;
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: copy.meta.jobTitle,
+  description: copy.meta.homeDescription,
+  url: site.url,
+  image: `${site.url}/media/umut-portrait.webp`,
+  email: 'mailto:u.yildirim@campus.unimib.it',
+  telephone: ['+393513554262', '+905435873512'],
+  sameAs: ['https://github.com/UmutYildirim15', 'https://linkedin.com/in/umutyildirim15'],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Milano-Bicocca' },
+    { '@type': 'CollegeOrUniversity', name: 'TED University' },
+  ],
+  knowsLanguage: ['English', 'Turkish', 'Italian'],
+};
 ---
 
 <!doctype html>
-<html lang="en" data-mode="human">
+<html lang={copy.htmlLang} data-mode="human">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,7 +54,16 @@ const ogImage = `${site.url}/og-image.png`;
     <meta name="theme-color" content="#F2F0E9" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {route !== '404' && (
+      <>
+        {locales.map((loc) => (
+          <link rel="alternate" hreflang={loc} href={`${site.url}${getLocalizedPath(loc, route)}`} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={`${site.url}${getLocalizedPath('en', route)}`} />
+      </>
+    )}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={copy.ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -42,6 +74,7 @@ const ogImage = `${site.url}/og-image.png`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     <script is:inline>
       (function () {
         try {
@@ -57,12 +90,19 @@ const ogImage = `${site.url}/og-image.png`;
       })();
     </script>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body
+    data-label-night={copy.ui.themeNightLabel}
+    data-label-day={copy.ui.themeDayLabel}
+    data-aria-night={copy.ui.themeToggleToNight}
+    data-aria-day={copy.ui.themeToggleToDay}
+    data-mode-prefix={copy.hero.viewportModePrefix}
+    data-announce-prefix={copy.ui.modeAnnouncementPrefix}
+  >
+    <a class="skip-link" href="#main-content">{copy.ui.skipToContent}</a>
     <slot />
     <div id="intro-scan" class="intro-scan" aria-hidden="true">
       <div class="intro-beam"></div>
-      <button type="button" id="intro-skip" class="intro-skip">Skip</button>
+      <button type="button" id="intro-skip" class="intro-skip">{copy.ui.skipIntro}</button>
     </div>
     <div id="scan-wipe" class="scan-wipe" aria-hidden="true"></div>
     <div id="mode-live" class="sr-only" aria-live="polite"></div>

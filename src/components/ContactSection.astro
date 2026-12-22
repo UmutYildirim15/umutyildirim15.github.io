@@ -1,56 +1,139 @@
 ---
 import { site } from '../content/site';
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const web3FormsKey = 'cf8eb4e0-9f88-4a09-a533-475193de85ef';
 ---
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section section-contact" id="contact" data-ruler-year="2026" data-ruler-label="Contact" aria-labelledby="contact-heading">
+<section
+  class="section section-contact"
+  id="contact"
+  data-ruler-year="2026"
+  data-ruler-label={copy.ruler.contact}
+  aria-labelledby="contact-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">06 · Contact</span>
-        <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+        <span class="section-kicker">{copy.contact.kicker}</span>
+        <h2 id="contact-heading" class="section-title">{copy.contact.heading}</h2>
       </div>
-      <span class="section-meta">{site.based}</span>
+      <span class="section-meta">{copy.hero.based}</span>
     </header>
 
-    <div class="contact-panel" data-detect="contact" data-depth="near">
-      <div class="contact-panel-head">
-        <div>
-          <p class="contact-lead">{site.name} — {site.line}</p>
-          <p class="contact-meta">{site.based} · {site.workAuthorization}</p>
+    <div class="contact-layout">
+      <div class="contact-panel" data-detect="contact" data-depth="near">
+        <div class="contact-panel-head">
+          <div>
+            <p class="contact-lead">{site.name}</p>
+            <p class="contact-meta">{copy.hero.based} · {copy.hero.workAuthorization}</p>
+          </div>
+
+          <a class="btn-primary" href={site.cvPdfPath} download={site.cvDownloadName}>
+            {copy.ui.downloadCv}
+          </a>
         </div>
 
-        <a class="btn-primary" href={site.cvPdfPath} download={site.cvDownloadName}>
-          Download CV (PDF)
-        </a>
+        <ul class="contact-grid" aria-label={copy.contact.directChannelsAria}>
+          {copy.contact.items.map((item) => (
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">{item.label}</span>
+                <a
+                  class="contact-row-link"
+                  href={item.href}
+                  target={item.kind === 'external' ? '_blank' : undefined}
+                  rel={item.kind === 'external' ? 'noopener noreferrer' : undefined}
+                >
+                  {item.displayValue}
+                </a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-text={item.copyValue}
+                data-label-copy={copy.ui.copy}
+                data-label-copied={copy.ui.copied}
+                aria-label={`${copy.ui.copyAriaPrefix} ${item.label}: ${item.displayValue}`}
+              >
+                {copy.ui.copy}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <ul class="contact-grid" aria-label="Direct contact channels">
-        {site.contactItems.map((item) => (
-          <li class="contact-row">
-            <div class="contact-row-main">
-              <span class="contact-row-label">{item.label}</span>
-              <a
-                class="contact-row-link"
-                href={item.href}
-                target={item.kind === 'external' ? '_blank' : undefined}
-                rel={item.kind === 'external' ? 'noopener noreferrer' : undefined}
-              >
-                {item.displayValue}
-              </a>
-            </div>
-            <button
-              type="button"
-              class="copy-btn"
-              data-copy-text={item.copyValue}
-              aria-label={`Copy ${item.label}: ${item.displayValue}`}
-            >
-              Copy
+      <div class="contact-form-card" data-detect="contact" data-depth="near">
+        <h3 class="contact-form-title">{copy.contact.form.heading}</h3>
+
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-msg-sending={copy.contact.form.sending}
+          data-msg-success={copy.contact.form.success}
+          data-msg-error={copy.contact.form.error}
+          data-msg-submit={copy.contact.form.submit}
+        >
+          <input type="hidden" name="access_key" value={web3FormsKey} />
+          <input type="hidden" name="subject" value={`New message from ${site.url} (${copy.locale.toUpperCase()})`} />
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form-field">
+            <label for="cf-name">{copy.contact.form.nameLabel}</label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder={copy.contact.form.namePlaceholder}
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="cf-email">{copy.contact.form.emailLabel}</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder={copy.contact.form.emailPlaceholder}
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="cf-message">{copy.contact.form.messageLabel}</label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="4"
+              required
+              minlength="6"
+              placeholder={copy.contact.form.messagePlaceholder}
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="cf-submit">
+              {copy.contact.form.submit}
             </button>
-          </li>
-        ))}
-      </ul>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <p class="form-disclaimer">{copy.contact.form.disclaimer}</p>
+      </div>
     </div>
   </div>
 </section>
@@ -61,20 +144,63 @@ import { site } from '../content/site';
     let resetTimer: number | undefined;
     btn.addEventListener('click', async () => {
       const value = btn.dataset.copyText ?? '';
-      if (!value) return;
-      if (!navigator.clipboard) return;
+      if (!value || !navigator.clipboard) return;
       try {
         await navigator.clipboard.writeText(value);
       } catch {
         return;
       }
       window.clearTimeout(resetTimer);
-      btn.textContent = 'Copied';
+      btn.textContent = btn.dataset.labelCopied ?? 'Copied';
       btn.classList.add('is-copied');
       resetTimer = window.setTimeout(() => {
-        btn.textContent = 'Copy';
+        btn.textContent = btn.dataset.labelCopy ?? 'Copy';
         btn.classList.remove('is-copied');
       }, 1600);
     });
   });
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('cf-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('cf-status');
+
+  if (form && submitBtn && statusEl) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const msgSending = form.dataset.msgSending ?? 'Sending...';
+      const msgSuccess = form.dataset.msgSuccess ?? 'Sent.';
+      const msgError = form.dataset.msgError ?? 'Error sending message.';
+      const msgSubmit = form.dataset.msgSubmit ?? 'Send';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = msgSending;
+      statusEl.textContent = msgSending;
+      statusEl.className = 'form-status is-sending';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = (await res.json()) as { success?: boolean };
+        if (res.ok && data.success) {
+          form.reset();
+          statusEl.textContent = msgSuccess;
+          statusEl.className = 'form-status is-success';
+        } else {
+          statusEl.textContent = msgError;
+          statusEl.className = 'form-status is-error';
+        }
+      } catch {
+        statusEl.textContent = msgError;
+        statusEl.className = 'form-status is-error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = msgSubmit;
+      }
+    });
+  }
 </script>

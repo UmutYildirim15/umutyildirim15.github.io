@@ -1,5 +1,11 @@
 ---
-import { skillGroups, humanLanguages } from '../content/skills';
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
 
 function getDepthBucket(year: number): string {
   if (year >= 2026) return 'near';
@@ -12,17 +18,23 @@ function getDepthBucket(year: number): string {
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section" id="skills" data-ruler-year="2026" data-ruler-label="Skills" aria-labelledby="skills-heading">
+<section
+  class="section"
+  id="skills"
+  data-ruler-year="2026"
+  data-ruler-label={copy.ruler.skills}
+  aria-labelledby="skills-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">05 · Capabilities</span>
-        <h2 id="skills-heading" class="section-title">Tools Grouped by Use</h2>
+        <span class="section-kicker">{copy.skills.kicker}</span>
+        <h2 id="skills-heading" class="section-title">{copy.skills.heading}</h2>
       </div>
     </header>
 
     <div class="skills-grid">
-      {skillGroups.map((group) => (
+      {copy.skills.groups.map((group) => (
         <article
           class="skill-group"
           data-detect="skill"
@@ -30,25 +42,13 @@ function getDepthBucket(year: number): string {
         >
           <h3 class="skill-group-title">{group.title}</h3>
           <p class="skill-group-use">{group.usedFor}</p>
-          <div class="tag-row" aria-label={group.title}>
+          <div class="tag-row">
             {group.items.map((item) => (
               <span class="tag">{item}</span>
             ))}
           </div>
         </article>
       ))}
-    </div>
-
-    <div class="languages-bar" data-detect="skill" data-depth="near">
-      <span class="section-kicker">Human Languages</span>
-      <ul class="languages-list">
-        {humanLanguages.map((entry) => (
-          <li>
-            <strong>{entry.language}</strong>
-            <span>{entry.level}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </div>
 </section>

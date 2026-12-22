@@ -1,5 +1,11 @@
 ---
-import { roadStops } from '../content/experience';
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
 
 function getDepthBucket(year: number): string {
   if (year >= 2026) return 'near';
@@ -12,15 +18,33 @@ function getDepthBucket(year: number): string {
 
 <hr class="lane-divider" aria-hidden="true" />
 
-<section class="section" id="experience" data-ruler-year="2022–2024" data-ruler-label="Experience" aria-labelledby="experience-heading">
+<section
+  class="section"
+  id="experience"
+  data-ruler-year="2022–2024"
+  data-ruler-label={copy.ruler.experience}
+  aria-labelledby="experience-heading"
+>
   <div class="container">
     <header class="section-header">
       <div>
-        <span class="section-kicker">02 · Experience Road</span>
-        <h2 id="experience-heading" class="section-title">Fukuoka · Ankara · Istanbul</h2>
+        <span class="section-kicker">{copy.experience.kicker}</span>
+        <h2 id="experience-heading" class="section-title">{copy.experience.heading}</h2>
       </div>
-      <span class="section-meta">2022 – 2024</span>
+      <span class="section-meta">{copy.experience.pathSummary}</span>
     </header>
+
+    <ol class="intl-path" aria-label={copy.experience.pathSummary}>
+      {copy.experience.pathStops.map((stop, i) => (
+        <li class="intl-path-stop">
+          <span class="intl-path-num">0{i + 1}</span>
+          <div>
+            <strong class="intl-path-city">{stop.city}</strong>
+            <span class="intl-path-note">{stop.note}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
 
     <div class="road-route-wrap" id="road-route-wrap">
       <div class="road-vehicle" id="road-vehicle" aria-hidden="true">
@@ -34,7 +58,7 @@ function getDepthBucket(year: number): string {
       </div>
 
       <ol class="road-route" id="road-route">
-        {roadStops.map((stop, idx) => (
+        {copy.experience.stops.map((stop, idx) => (
           <li
             class:list={['road-stop', idx === 0 && 'is-reached']}
             data-detect="role"
@@ -60,7 +84,7 @@ function getDepthBucket(year: number): string {
               ))}
             </ul>
 
-            <div class="tag-row" aria-label={`Technologies at ${stop.organization}`}>
+            <div class="tag-row">
               {stop.stack.map((tech) => (
                 <span class="tag">{tech}</span>
               ))}
