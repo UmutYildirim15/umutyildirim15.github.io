@@ -52,12 +52,7 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
         <p class="offroad-card-summary">{item.summary}</p>
 
         {item.id === 'books' && (
-          <div
-            class="offroad-stage"
-            data-books-stage
-            data-default-note={copy.projects.offroad.booksHint}
-            data-selected-template={copy.projects.offroad.booksSelectedTemplate}
-          >
+          <div class="offroad-stage" data-books-stage>
             <div class="book-shelf" role="group" aria-label={copy.projects.offroad.booksShelfAria}>
               {bookSpines.map((spine) => (
                 <button
@@ -71,7 +66,6 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
                 ></button>
               ))}
             </div>
-            <p class="offroad-stage-note" data-books-note>{copy.projects.offroad.booksHint}</p>
           </div>
         )}
 
@@ -90,7 +84,6 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
                 ))}
               </span>
             </button>
-            <p class="offroad-stage-note">{copy.projects.offroad.voiceHint}</p>
           </div>
         )}
 
@@ -139,7 +132,6 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
                 points="14,84 44,78 66,87 88,81 110,70 132,79 154,83 176,72 198,67 224,75"
               />
             </svg>
-            <p class="offroad-stage-note">{copy.projects.offroad.tradingHint}</p>
           </div>
         )}
 
@@ -159,9 +151,6 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
   const booksStage = document.querySelector<HTMLElement>('[data-books-stage]');
   if (booksStage) {
     const spines = Array.from(booksStage.querySelectorAll<HTMLButtonElement>('[data-spine-id]'));
-    const note = booksStage.querySelector<HTMLElement>('[data-books-note]');
-    const defaultNote = booksStage.dataset.defaultNote ?? '';
-    const template = booksStage.dataset.selectedTemplate ?? '#{n} · {k}';
 
     const selectSpine = (target: HTMLButtonElement | null) => {
       const targetId = target?.dataset.spineId ?? null;
@@ -175,15 +164,6 @@ const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
         btn.classList.toggle('is-neighbor', isNeighbor);
         btn.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
       });
-
-      if (note) {
-        note.textContent =
-          targetId !== null
-            ? template
-                .replace('{n}', String(Number(targetId) + 1))
-                .replace('{k}', String(neighborIds.size))
-            : defaultNote;
-      }
     };
 
     spines.forEach((btn) => {
