@@ -77,7 +77,7 @@ export const it: SiteCopy = {
     statusTag: 'DISPONIBILE',
     heading: 'Ora',
     bodyBeforeLink:
-      'Cerco ruoli come AI/ML Engineer o Full-Stack Developer in cui portare un modello dalla sperimentazione a un prodotto usato dalle persone. Mi fa anche piacere collaborare con chi ha idee creative da costruire. ',
+      "Sono aperto a ruoli come AI/ML e Full-Stack Developer. Da un lato lavoro su computer vision e fine-tuning di modelli, dall'altro sviluppo applicazioni complete dalla progettazione del database alle interfacce web. Mi fa anche piacere sperimentare nuove idee con persone creative. ",
     linkText: 'Chiamami o scrivimi',
     bodyAfterLink: '.',
     languagesLabel: 'Lingue',

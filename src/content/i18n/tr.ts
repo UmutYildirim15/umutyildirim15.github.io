@@ -77,8 +77,8 @@ export const tr: SiteCopy = {
     statusTag: 'İŞE AÇIK',
     heading: 'Şimdi',
     bodyBeforeLink:
-      'Bir modeli deney aşamasından insanların kullandığı bir ürüne taşıyabileceğim AI/ML Mühendisi ve Full-Stack Geliştirici rolleri arıyorum. Yaratıcı fikirleri olan kişilerle birlikte yeni şeyler üretmekten de keyif alıyorum. ',
-    linkText: 'Beni arayın veya e-posta gönderin',
+      'AI/ML ve Full-Stack geliştirici pozisyonlarına açığım. Bir yanda computer vision ve model fine-tuning işleriyle uğraşıyorum, diğer yanda veritabanı tasarımından web arayüzlerine kadar çalışan uygulamalar geliştiriyorum. Aklında yaratıcı fikirler olan insanlarla birlikte yeni şeyler denemekten de keyif alıyorum. ',
+    linkText: 'İletişim için arayabilir veya e-posta gönderebilirsiniz',
     bodyAfterLink: '.',
     languagesLabel: 'Diller',
     languagesValue: 'İngilizce C1 (IELTS Academic 7,0) · İtalyanca A2',
