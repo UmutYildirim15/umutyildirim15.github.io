@@ -1,0 +1,113 @@
+---
+import { thesis } from '../content/thesis';
+import ThesisSplitIllustration from './ThesisSplitIllustration.astro';
+
+const baselineMs = (1000 / thesis.baselineFps).toFixed(1);
+const optimizedMs = (1000 / thesis.optimizedFps).toFixed(1);
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section class="section" id="thesis" data-ruler-year="2026" data-ruler-label="Thesis" aria-labelledby="thesis-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">01 · MSc Thesis Case Study</span>
+        <h2 id="thesis-heading" class="section-title">{thesis.modelName}: Real-Time ADAS Perception</h2>
+      </div>
+      <span class="section-meta">{thesis.institution} · {thesis.period}</span>
+    </header>
+
+    <div class="thesis-layout">
+      <article class="thesis-card" data-detect="thesis" data-depth="near">
+        <div class="thesis-meta-row">
+          <span>{thesis.subtitle}</span>
+          <span>{thesis.location}</span>
+          <span>{thesis.status}</span>
+        </div>
+
+        <h3 class="thesis-title">{thesis.title}</h3>
+
+        <dl class="thesis-dl">
+          <div class="thesis-dl-item">
+            <dt>Problem</dt>
+            <dd>{thesis.problem}</dd>
+          </div>
+          <div class="thesis-dl-item">
+            <dt>Approach</dt>
+            <dd>{thesis.approach}</dd>
+          </div>
+          <div class="thesis-dl-item is-result">
+            <dt>Result</dt>
+            <dd>{thesis.result}</dd>
+          </div>
+        </dl>
+
+        <div class="tag-row" aria-label="Thesis technologies">
+          {thesis.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+
+        <div class="thesis-metrics" aria-label="Key thesis metrics">
+          {thesis.metrics.map((metric) => (
+            <div>
+              <div class="metric-value">{metric.value}</div>
+              <div class="metric-label">{metric.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="thesis-cta-row">
+          <a class="btn-primary" href="/thesis">Read full thesis page →</a>
+        </div>
+      </article>
+
+      <div class="thesis-visuals">
+        <aside class="fps-panel" data-detect="benchmark" data-depth="near" aria-label="Before and after frame rate comparison">
+          <div class="fps-panel-head">
+            <span class="fps-panel-title">Frame-Rate Comparison</span>
+            <div class="fps-controls">
+              <button type="button" class="fps-btn" id="fps-toggle" aria-pressed="true">Pause</button>
+              <button type="button" class="fps-btn" id="fps-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="fps-tracks">
+            <div>
+              <div class="fps-track-label">
+                <span class="fps-track-name">Baseline</span>
+                <span class="fps-track-rate">{thesis.baselineFps} FPS · {baselineMs} ms/frame</span>
+              </div>
+              <div class="fps-lane" id="fps-lane-baseline">
+                <div class="fps-dot" id="fps-dot-baseline" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="fps-track-label">
+                <span class="fps-track-name">{thesis.modelName} ({thesis.hardware})</span>
+                <span class="fps-track-rate">{thesis.optimizedFps} FPS · {optimizedMs} ms/frame</span>
+              </div>
+              <div class="fps-lane" id="fps-lane-sgda">
+                <div class="fps-dot is-sgda" id="fps-dot-sgda" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="fps-caption">
+            Both markers travel at the same road speed. The top marker updates at {thesis.baselineFps} frames per second;
+            the bottom marker updates at {thesis.optimizedFps} frames per second with comparable accuracy ({thesis.accuracy}).
+          </p>
+        </aside>
+
+        <ThesisSplitIllustration idPrefix="home-split" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initFpsDemo } from '../scripts/fpsDemo';
+  initFpsDemo();
+</script>

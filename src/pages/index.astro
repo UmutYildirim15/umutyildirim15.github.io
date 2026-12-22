@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import Hero from '../components/Hero.astro';
+import ThesisSection from '../components/ThesisSection.astro';
+import ExperienceRoad from '../components/ExperienceRoad.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import DistanceRuler from '../components/DistanceRuler.astro';
+import { site } from '../content/site';
+---
+
+<BaseLayout
+  title={`${site.name} — ${site.line}`}
+  description={site.summary}
+  canonical={site.url}
+>
+  <TopBar />
+  <DistanceRuler />
+  <main id="main-content">
+    <Hero />
+    <ThesisSection />
+    <ExperienceRoad />
+    <EducationSection />
+    <ProjectsSection />
+    <SkillsSection />
+    <ContactSection />
+  </main>
+</BaseLayout>
+
+<script>
+  import { initRoadAndRuler } from '../scripts/roadTrack';
+  initRoadAndRuler();
+</script>

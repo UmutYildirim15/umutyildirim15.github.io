@@ -1,0 +1,61 @@
+---
+import { educationItems } from '../content/education';
+
+function getDepthBucket(year: number): string {
+  if (year >= 2026) return 'near';
+  if (year === 2025) return 'near-mid';
+  if (year === 2024) return 'mid';
+  if (year === 2023) return 'mid-far';
+  return 'far';
+}
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section class="section" id="education" data-ruler-year="2019–2026" data-ruler-label="Education" aria-labelledby="education-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">03 · Education</span>
+        <h2 id="education-heading" class="section-title">Academic Background</h2>
+      </div>
+      <span class="section-meta">Milan · Ankara</span>
+    </header>
+
+    <div class="education-grid">
+      {educationItems.map((edu) => (
+        <article
+          class="education-card"
+          data-detect="education"
+          data-depth={getDepthBucket(edu.depthYear)}
+        >
+          <div class="education-top">
+            <span class="city-sign">{edu.city}, {edu.country}</span>
+            <span class="road-period">{edu.period}</span>
+          </div>
+
+          <h3 class="education-degree">{edu.degree}</h3>
+          <p class="education-inst">{edu.institution}</p>
+
+          {edu.thesisTitle && (
+            <p class="education-thesis">
+              <strong>Thesis:</strong> {edu.thesisTitle}
+            </p>
+          )}
+
+          <ul class="road-bullets">
+            {edu.details.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+
+          {edu.thesisHref && (
+            <p class="education-link-wrap">
+              <a class="btn-secondary" href={edu.thesisHref}>Read thesis case study →</a>
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

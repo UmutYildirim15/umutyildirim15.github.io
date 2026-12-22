@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Perception Mode: Detect, Depth, and Scan-Line Wipe
+   ========================================================================== */
+
+/* Depth legend bar (shown only in Depth mode) */
+.depth-legend {
+  display: none;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  padding-block: 0.45rem;
+}
+
+html[data-mode='depth'] .depth-legend {
+  display: block;
+}
+
+.depth-legend-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.depth-legend-title {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.depth-legend-end {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.depth-ramp {
+  flex: 1 1 120px;
+  min-width: 100px;
+  max-width: 280px;
+  height: 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(
+    to right,
+    #F7E359 0%,
+    #8FD86C 25%,
+    #38B28D 50%,
+    #24667A 75%,
+    #3E3B7A 100%
+  );
+}
+
+.depth-legend-ticks {
+  color: var(--ink-muted);
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .depth-legend-ticks {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Mode 2: DETECT
+   ========================================================================== */
+
+html[data-mode='detect'] body {
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html[data-mode='detect'] [data-detect] {
+  position: relative;
+  outline: 1.5px solid var(--detect-border);
+  outline-offset: 2px;
+  animation: detect-snap 220ms var(--ease-out) both;
+}
+
+html[data-mode='detect'] .hero-copy[data-detect] {
+  padding: 1rem;
+  background-color: var(--surface);
+}
+
+html[data-mode='detect'] .compact-row[data-detect] {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background-color: var(--surface);
+  border-bottom: 0;
+}
+
+html[data-mode='detect'] [data-detect]::after {
+  content: attr(data-detect);
+  position: absolute;
+  top: -0.78rem;
+  left: 0.45rem;
+  z-index: 4;
+  padding: 0.08rem 0.42rem;
+  background-color: var(--detect-tag-bg);
+  color: var(--detect-tag-ink);
+  border: 1px solid var(--detect-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  pointer-events: none;
+}
+
+/* Yellow corner ticks in Detect mode */
+html[data-mode='detect'] [data-detect] {
+  box-shadow:
+    inset 4px 0 0 -2px var(--detect-corner),
+    inset -4px 0 0 -2px var(--detect-corner);
+}
+
+@keyframes detect-snap {
+  from {
+    outline-offset: 8px;
+    opacity: 0.88;
+  }
+  to {
+    outline-offset: 2px;
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Mode 3: DEPTH (distance = time, perceptually uniform viridis-like ramp)
+   ========================================================================== */
+
+html[data-mode='depth'] [data-depth] {
+  transition: background-color var(--dur-mid) var(--ease-out), color var(--dur-mid) var(--ease-out);
+}
+
+html[data-mode='depth'] .hero-copy[data-depth] {
+  padding: 1.25rem;
+  border: 1.5px solid #111315;
+}
+
+html[data-mode='depth'] .compact-row[data-depth] {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border: 1.5px solid currentColor;
+}
+
+/* Near: 2026 (warm yellow, dark ink — >13:1 contrast) */
+html[data-mode='depth'] [data-depth='near'] {
+  background-color: #F7E359;
+  color: #111315;
+  border-color: #111315;
+  --ink: #111315;
+  --ink-muted: #262A2E;
+  --border: rgba(17, 19, 21, 0.35);
+  --border-strong: #111315;
+  --surface: #FAF09B;
+  --bg: #FBF4B8;
+  --bg-elevated: #EDD642;
+}
+
+/* Near-mid: 2025 (warm yellow-green, dark ink — >11:1 contrast) */
+html[data-mode='depth'] [data-depth='near-mid'] {
+  background-color: #8FD86C;
+  color: #111315;
+  border-color: #111315;
+  --ink: #111315;
+  --ink-muted: #202621;
+  --border: rgba(17, 19, 21, 0.35);
+  --border-strong: #111315;
+  --surface: #A6E289;
+  --bg: #B5E89C;
+  --bg-elevated: #7CC858;
+}
+
+/* Mid: 2024 (viridis teal, dark ink — >7:1 contrast) */
+html[data-mode='depth'] [data-depth='mid'] {
+  background-color: #38B28D;
+  color: #111315;
+  border-color: #111315;
+  --ink: #111315;
+  --ink-muted: #16221F;
+  --border: rgba(17, 19, 21, 0.38);
+  --border-strong: #111315;
+  --surface: #52C2A0;
+  --bg: #65CCAD;
+  --bg-elevated: #2D9F7C;
+}
+
+/* Mid-far: 2023 (deep blue-teal, light ink — >5.4:1 contrast) */
+html[data-mode='depth'] [data-depth='mid-far'] {
+  background-color: #24667A;
+  color: #F2F0E9;
+  border-color: #E9E6DC;
+  --ink: #F2F0E9;
+  --ink-muted: #DCE7EB;
+  --border: rgba(242, 240, 233, 0.42);
+  --border-strong: #F2F0E9;
+  --surface: #1D5566;
+  --bg: #1B4E5E;
+  --bg-elevated: #1F5B6D;
+}
+
+/* Far: 2019-2022 (deep indigo-violet, light ink — >8.8:1 contrast) */
+html[data-mode='depth'] [data-depth='far'] {
+  background-color: #3E3B7A;
+  color: #F2F0E9;
+  border-color: #E9E6DC;
+  --ink: #F2F0E9;
+  --ink-muted: #DEDCF0;
+  --border: rgba(242, 240, 233, 0.42);
+  --border-strong: #F2F0E9;
+  --surface: #333067;
+  --bg: #2E2B5E;
+  --bg-elevated: #36336D;
+}
+
+/* Keep badges and buttons crisp in Depth mode */
+html[data-mode='depth'] [data-depth='near'] .hero-auth-badge,
+html[data-mode='depth'] [data-depth='near'] .city-sign {
+  background-color: #111315;
+  color: #F7E359;
+}
+
+html[data-mode='depth'] [data-depth='mid-far'] .city-sign,
+html[data-mode='depth'] [data-depth='far'] .city-sign {
+  background-color: #F2F0E9;
+  color: #111315;
+}
+
+html[data-mode='depth'] [data-depth] .tag {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Left-to-right scan-line wipe (~480 ms)
+   ========================================================================== */
+
+.scan-wipe {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.scan-wipe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14vw;
+  min-width: 72px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(242, 183, 5, 0.22) 82%,
+    #F2B705 97%,
+    #F2B705 100%
+  );
+  transform: translateX(-16vw);
+}
+
+.scan-wipe.is-active {
+  opacity: 1;
+}
+
+.scan-wipe.is-active::before {
+  animation: scan-sweep var(--dur-scan) var(--ease-out) forwards;
+}
+
+@keyframes scan-sweep {
+  from {
+    transform: translateX(-16vw);
+  }
+  to {
+    transform: translateX(116vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-wipe {
+    display: none !important;
+  }
+
+  html[data-mode='detect'] [data-detect] {
+    animation: none;
+  }
+}

@@ -1,0 +1,269 @@
+---
+import { roadsideProjects } from '../content/projects';
+
+function getDepthBucket(year: number): string {
+  if (year >= 2026) return 'near';
+  if (year === 2025) return 'near-mid';
+  if (year === 2024) return 'mid';
+  if (year === 2023) return 'mid-far';
+  return 'far';
+}
+
+const bookSpines = [
+  { id: 0, h: 66, w: 24, neighbors: [1, 3] },
+  { id: 1, h: 78, w: 26, neighbors: [0, 2, 4] },
+  { id: 2, h: 58, w: 24, neighbors: [1, 5] },
+  { id: 3, h: 74, w: 28, neighbors: [0, 4, 6] },
+  { id: 4, h: 64, w: 25, neighbors: [1, 3, 5] },
+  { id: 5, h: 82, w: 27, neighbors: [2, 4, 6] },
+  { id: 6, h: 68, w: 24, neighbors: [3, 5] },
+];
+
+const waveBars = [18, 34, 24, 52, 38, 66, 46, 58, 30, 44, 22, 36, 20];
+---
+
+<div class="offroad-block" aria-labelledby="offroad-heading">
+  <div class="offroad-head">
+    <span class="route-shield" aria-hidden="true">OFF</span>
+    <div>
+      <h3 id="offroad-heading" class="offroad-title">Off the main road</h3>
+      <p class="offroad-sub">Three smaller builds along the side route.</p>
+    </div>
+  </div>
+
+  <div class="offroad-grid">
+    {roadsideProjects.map((item) => (
+      <article
+        class="offroad-card"
+        data-detect="project"
+        data-depth={getDepthBucket(item.depthYear)}
+      >
+        <div class="offroad-card-top">
+          <span class="offroad-exit">{item.exitCode}</span>
+        </div>
+
+        <h4 class="offroad-card-title">{item.name}</h4>
+        <p class="offroad-card-summary">{item.summary}</p>
+
+        {item.id === 'books' && (
+          <div class="offroad-stage" data-books-stage>
+            <div class="book-shelf" role="group" aria-label="Book shelf — pick a spine to highlight nearby recommendations">
+              {bookSpines.map((spine) => (
+                <button
+                  type="button"
+                  class="book-spine"
+                  style={`--spine-h:${spine.h}px; --spine-w:${spine.w}px;`}
+                  data-spine-id={String(spine.id)}
+                  data-neighbors={spine.neighbors.join(',')}
+                  aria-pressed="false"
+                  aria-label={`Select book ${spine.id + 1}`}
+                ></button>
+              ))}
+            </div>
+            <p class="offroad-stage-note" data-books-note>Pick a spine to slide out nearby ones.</p>
+          </div>
+        )}
+
+        {item.id === 'voice' && (
+          <div class="offroad-stage">
+            <button
+              type="button"
+              class="voice-pad"
+              data-voice-pad
+              aria-pressed="false"
+              aria-label="Press or hover to react waveform (no microphone used)"
+            >
+              <span class="voice-bars" aria-hidden="true">
+                {waveBars.map((h, i) => (
+                  <span
+                    class="voice-bar"
+                    style={`--base-h:${h}%; --bar-i:${i};`}
+                  ></span>
+                ))}
+              </span>
+            </button>
+            <p class="offroad-stage-note">Hover or press to react — no microphone access.</p>
+          </div>
+        )}
+
+        {item.id === 'trading' && (
+          <div class="offroad-stage" data-trading-stage>
+            <svg
+              class="trading-svg"
+              viewBox="0 0 240 96"
+              role="img"
+              aria-label="Schematic candlestick chart with RSI line on synthetic data"
+            >
+              <!-- Guide lines -->
+              <line x1="8" y1="22" x2="232" y2="22" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3" />
+              <line x1="8" y1="54" x2="232" y2="54" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3" />
+              <line x1="8" y1="74" x2="232" y2="74" stroke="currentColor" stroke-opacity="0.28" />
+
+              <!-- Hand-drawn style candlesticks (synthetic illustration data) -->
+              <g class="candles">
+                <line x1="22" y1="30" x2="22" y2="54" stroke="currentColor" stroke-width="1.3" />
+                <rect x="18" y="36" width="8" height="12" fill="currentColor" />
+
+                <line x1="44" y1="24" x2="44" y2="48" stroke="currentColor" stroke-width="1.3" />
+                <rect x="40" y="29" width="8" height="13" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+
+                <line x1="66" y1="28" x2="66" y2="56" stroke="currentColor" stroke-width="1.3" />
+                <rect x="62" y="34" width="8" height="15" fill="currentColor" />
+
+                <line x1="88" y1="32" x2="88" y2="52" stroke="currentColor" stroke-width="1.3" />
+                <rect x="84" y="37" width="8" height="10" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+
+                <line x1="110" y1="18" x2="110" y2="42" stroke="currentColor" stroke-width="1.3" />
+                <rect x="106" y="23" width="8" height="14" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+
+                <line x1="132" y1="22" x2="132" y2="49" stroke="currentColor" stroke-width="1.3" />
+                <rect x="128" y="27" width="8" height="16" fill="currentColor" />
+
+                <line x1="154" y1="26" x2="154" y2="52" stroke="currentColor" stroke-width="1.3" />
+                <rect x="150" y="32" width="8" height="12" fill="currentColor" />
+
+                <line x1="176" y1="16" x2="176" y2="40" stroke="currentColor" stroke-width="1.3" />
+                <rect x="172" y="21" width="8" height="13" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+
+                <line x1="198" y1="14" x2="198" y2="36" stroke="currentColor" stroke-width="1.3" />
+                <rect x="194" y="18" width="8" height="12" fill="var(--accent)" stroke="currentColor" stroke-width="1.2" />
+
+                <line x1="220" y1="20" x2="220" y2="44" stroke="currentColor" stroke-width="1.3" />
+                <rect x="216" y="25" width="8" height="11" fill="currentColor" />
+              </g>
+
+              <!-- RSI line below candlesticks -->
+              <polyline
+                class="rsi-line"
+                fill="none"
+                stroke="#F2B705"
+                stroke-width="2"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                points="14,84 44,78 66,87 88,81 110,70 132,79 154,83 176,72 198,67 224,75"
+              />
+            </svg>
+            <p class="offroad-stage-note">Illustration — synthetic data, RSI trace only.</p>
+          </div>
+        )}
+
+        {item.tags.length > 0 && (
+          <div class="tag-row" aria-label={`${item.name} terms`}>
+            {item.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  // 1. Book recommender shelf: picking a spine slides out nearby spines
+  const booksStage = document.querySelector<HTMLElement>('[data-books-stage]');
+  if (booksStage) {
+    const spines = Array.from(booksStage.querySelectorAll<HTMLButtonElement>('[data-spine-id]'));
+    const note = booksStage.querySelector<HTMLElement>('[data-books-note]');
+
+    const selectSpine = (target: HTMLButtonElement | null) => {
+      const targetId = target?.dataset.spineId ?? null;
+      const neighborIds = new Set((target?.dataset.neighbors ?? '').split(',').filter(Boolean));
+
+      spines.forEach((btn) => {
+        const id = btn.dataset.spineId ?? '';
+        const isPicked = targetId !== null && id === targetId;
+        const isNeighbor = targetId !== null && neighborIds.has(id);
+        btn.classList.toggle('is-picked', isPicked);
+        btn.classList.toggle('is-neighbor', isNeighbor);
+        btn.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+      });
+
+      if (note) {
+        note.textContent = targetId !== null
+          ? `Selected spine #${Number(targetId) + 1} · ${neighborIds.size} nearby spines surfaced.`
+          : 'Pick a spine to slide out nearby ones.';
+      }
+    };
+
+    spines.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const alreadyPicked = btn.classList.contains('is-picked');
+        selectSpine(alreadyPicked ? null : btn);
+      });
+    });
+  }
+
+  // 2. Voice-controlled app waveform: reacts to hover, pointer press, or keyboard toggle (no mic)
+  const voicePad = document.querySelector<HTMLButtonElement>('[data-voice-pad]');
+  if (voicePad) {
+    const bars = Array.from(voicePad.querySelectorAll<HTMLElement>('.voice-bar'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = false;
+    let rafId = 0;
+
+    const resetBars = () => {
+      bars.forEach((bar) => {
+        bar.style.removeProperty('--dyn-scale');
+      });
+    };
+
+    const animateWave = (t: number) => {
+      if (!active || reducedMotion) {
+        rafId = 0;
+        return;
+      }
+      bars.forEach((bar, i) => {
+        const wave = 0.65 + 0.55 * Math.abs(Math.sin(t * 0.008 + i * 0.55));
+        bar.style.setProperty('--dyn-scale', wave.toFixed(2));
+      });
+      rafId = window.requestAnimationFrame(animateWave);
+    };
+
+    const setWaveActive = (next: boolean) => {
+      active = next;
+      voicePad.classList.toggle('is-active', active);
+      voicePad.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active && !reducedMotion && !rafId) {
+        rafId = window.requestAnimationFrame(animateWave);
+      } else if (!active) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        resetBars();
+      }
+    };
+
+    voicePad.addEventListener('pointerenter', () => setWaveActive(true));
+    voicePad.addEventListener('pointerleave', () => setWaveActive(false));
+    voicePad.addEventListener('click', () => setWaveActive(!active));
+  }
+
+  // 3. Trading bot RSI line draws itself when scrolled into view or tapped
+  const tradingStage = document.querySelector<HTMLElement>('[data-trading-stage]');
+  if (tradingStage) {
+    const triggerDraw = () => {
+      tradingStage.classList.remove('is-drawn');
+      void tradingStage.offsetWidth;
+      tradingStage.classList.add('is-drawn');
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            tradingStage.classList.add('is-drawn');
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(tradingStage);
+    } else {
+      tradingStage.classList.add('is-drawn');
+    }
+
+    tradingStage.addEventListener('click', triggerDraw);
+  }
+</script>

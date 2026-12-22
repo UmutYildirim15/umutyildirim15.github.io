@@ -1,0 +1,80 @@
+---
+import { site } from '../content/site';
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section class="section section-contact" id="contact" data-ruler-year="2026" data-ruler-label="Contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">06 · Contact</span>
+        <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+      </div>
+      <span class="section-meta">{site.based}</span>
+    </header>
+
+    <div class="contact-panel" data-detect="contact" data-depth="near">
+      <div class="contact-panel-head">
+        <div>
+          <p class="contact-lead">{site.name} — {site.line}</p>
+          <p class="contact-meta">{site.based} · {site.workAuthorization}</p>
+        </div>
+
+        <a class="btn-primary" href={site.cvPdfPath} download={site.cvDownloadName}>
+          Download CV (PDF)
+        </a>
+      </div>
+
+      <ul class="contact-grid" aria-label="Direct contact channels">
+        {site.contactItems.map((item) => (
+          <li class="contact-row">
+            <div class="contact-row-main">
+              <span class="contact-row-label">{item.label}</span>
+              <a
+                class="contact-row-link"
+                href={item.href}
+                target={item.kind === 'external' ? '_blank' : undefined}
+                rel={item.kind === 'external' ? 'noopener noreferrer' : undefined}
+              >
+                {item.displayValue}
+              </a>
+            </div>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={item.copyValue}
+              aria-label={`Copy ${item.label}: ${item.displayValue}`}
+            >
+              Copy
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-text]');
+  copyButtons.forEach((btn) => {
+    let resetTimer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyText ?? '';
+      if (!value) return;
+      if (!navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        return;
+      }
+      window.clearTimeout(resetTimer);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-copied');
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('is-copied');
+      }, 1600);
+    });
+  });
+</script>

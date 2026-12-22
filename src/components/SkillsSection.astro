@@ -1,0 +1,54 @@
+---
+import { skillGroups, humanLanguages } from '../content/skills';
+
+function getDepthBucket(year: number): string {
+  if (year >= 2026) return 'near';
+  if (year === 2025) return 'near-mid';
+  if (year === 2024) return 'mid';
+  if (year === 2023) return 'mid-far';
+  return 'far';
+}
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section class="section" id="skills" data-ruler-year="2026" data-ruler-label="Skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">05 · Capabilities</span>
+        <h2 id="skills-heading" class="section-title">Tools Grouped by Use</h2>
+      </div>
+    </header>
+
+    <div class="skills-grid">
+      {skillGroups.map((group) => (
+        <article
+          class="skill-group"
+          data-detect="skill"
+          data-depth={getDepthBucket(group.depthYear)}
+        >
+          <h3 class="skill-group-title">{group.title}</h3>
+          <p class="skill-group-use">{group.usedFor}</p>
+          <div class="tag-row" aria-label={group.title}>
+            {group.items.map((item) => (
+              <span class="tag">{item}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="languages-bar" data-detect="skill" data-depth="near">
+      <span class="section-kicker">Human Languages</span>
+      <ul class="languages-list">
+        {humanLanguages.map((entry) => (
+          <li>
+            <strong>{entry.language}</strong>
+            <span>{entry.level}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

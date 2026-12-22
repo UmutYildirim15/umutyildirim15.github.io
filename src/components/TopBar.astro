@@ -1,0 +1,65 @@
+---
+import { site } from '../content/site';
+
+interface Props {
+  isSubpage?: boolean;
+}
+
+const { isSubpage = false } = Astro.props;
+const prefix = isSubpage ? '/' : '';
+---
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="topbar-brand" href={isSubpage ? '/' : '#top'}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href={`${prefix}#thesis`}>Thesis</a>
+      <a href={`${prefix}#experience`}>Road</a>
+      <a href={`${prefix}#education`}>Education</a>
+      <a href={`${prefix}#projects`}>Projects</a>
+      <a href={`${prefix}#skills`}>Skills</a>
+      <a href={`${prefix}#contact`}>Contact</a>
+    </nav>
+
+    <div class="topbar-controls">
+      <div class="mode-switch" role="group" aria-label="Perception view mode">
+        <button type="button" class="mode-btn" data-set-mode="human" aria-pressed="true">
+          <span class="mode-key" aria-hidden="true">1</span>
+          <span>Human</span>
+        </button>
+        <button type="button" class="mode-btn" data-set-mode="detect" aria-pressed="false">
+          <span class="mode-key" aria-hidden="true">2</span>
+          <span>Detect</span>
+        </button>
+        <button type="button" class="mode-btn" data-set-mode="depth" aria-pressed="false">
+          <span class="mode-key" aria-hidden="true">3</span>
+          <span>Depth</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Toggle day or night driving mode"
+        title="Toggle day / night driving mode"
+      >
+        <span data-theme-label>Night</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="depth-legend" id="depth-legend" aria-label="Depth mode time scale">
+    <div class="container depth-legend-inner">
+      <span class="depth-legend-title">DEPTH = TIME</span>
+      <span class="depth-legend-end">NEAR · 2026</span>
+      <div class="depth-ramp" aria-hidden="true"></div>
+      <span class="depth-legend-end">FAR · 2019</span>
+      <span class="depth-legend-ticks" aria-hidden="true">2026 · 2025 · 2024 · 2023 · 2022 · 2019</span>
+    </div>
+  </div>
+</header>

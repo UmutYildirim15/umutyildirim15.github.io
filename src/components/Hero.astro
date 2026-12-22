@@ -1,0 +1,66 @@
+---
+import { site } from '../content/site';
+---
+
+<section class="hero" id="top" data-ruler-year="2026" data-ruler-label="Overview" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy" data-detect="profile" data-depth="near">
+      <div class="hero-eyebrow">
+        <span>{site.based}</span>
+        <span class="hero-auth-badge">{site.workAuthorization}</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-name">{site.name}</h1>
+      <p class="hero-line">{site.line}</p>
+      <p class="hero-summary">{site.summary}</p>
+
+      <div class="hero-actions" aria-label="Primary links">
+        {site.heroLinks.map((link, index) => (
+          <a
+            class={index === 0 ? 'btn-primary' : 'btn-secondary'}
+            href={link.href}
+            download={link.downloadName}
+            target={link.kind === 'external' ? '_blank' : undefined}
+            rel={link.kind === 'external' ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <figure class="road-stage" data-detect="scene" data-depth="near">
+      <div class="road-stage-header">
+        <span>PERCEPTION VIEWPORT</span>
+        <span id="road-mode-readout">MODE: HUMAN</span>
+      </div>
+
+      <div class="road-canvas-wrap">
+        <canvas
+          id="hero-road-canvas"
+          class="road-canvas"
+          width="640"
+          height="400"
+          data-cluck-url={site.cluckRushUrl}
+          aria-label="Interactive road perspective scene with stylised pedestrians that shifts viewpoint as the pointer moves"
+        ></canvas>
+        <noscript>
+          <div class="road-noscript">
+            <span>ROAD PERSPECTIVE SCENE</span>
+            <span>Enable JavaScript to inspect interactive viewpoint shift, Detect boxes, and Depth view.</span>
+          </div>
+        </noscript>
+      </div>
+
+      <figcaption class="road-stage-footer">
+        <span id="road-stage-hint">Move pointer to shift viewpoint · Night mode enables headlight</span>
+        <span>Keys 1 · 2 · 3</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import { initRoadScene } from '../scripts/roadScene';
+  initRoadScene();
+</script>

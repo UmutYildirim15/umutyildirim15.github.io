@@ -1,0 +1,73 @@
+---
+import { roadStops } from '../content/experience';
+
+function getDepthBucket(year: number): string {
+  if (year >= 2026) return 'near';
+  if (year === 2025) return 'near-mid';
+  if (year === 2024) return 'mid';
+  if (year === 2023) return 'mid-far';
+  return 'far';
+}
+---
+
+<hr class="lane-divider" aria-hidden="true" />
+
+<section class="section" id="experience" data-ruler-year="2022–2024" data-ruler-label="Experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">02 · Experience Road</span>
+        <h2 id="experience-heading" class="section-title">Fukuoka · Ankara · Istanbul</h2>
+      </div>
+      <span class="section-meta">2022 – 2024</span>
+    </header>
+
+    <div class="road-route-wrap" id="road-route-wrap">
+      <div class="road-vehicle" id="road-vehicle" aria-hidden="true">
+        <svg width="16" height="26" viewBox="0 0 16 26" fill="none">
+          <rect x="2" y="2" width="12" height="22" fill="#1B1D1F" stroke="#F2B705" stroke-width="1.8" />
+          <rect x="4" y="6" width="8" height="4" fill="#F2F0E9" />
+          <rect x="4" y="16" width="8" height="3" fill="#F2F0E9" opacity="0.65" />
+          <rect x="3" y="22.5" width="3" height="2" fill="#F2B705" />
+          <rect x="10" y="22.5" width="3" height="2" fill="#F2B705" />
+        </svg>
+      </div>
+
+      <ol class="road-route" id="road-route">
+        {roadStops.map((stop, idx) => (
+          <li
+            class:list={['road-stop', idx === 0 && 'is-reached']}
+            data-detect="role"
+            data-depth={getDepthBucket(stop.depthYear)}
+            data-road-stop
+            data-stop-year={String(stop.depthYear)}
+          >
+            <div class="road-stop-top">
+              <span class="city-sign">
+                <span>{stop.markerCode}</span>
+                <span aria-hidden="true">·</span>
+                <span>{stop.city}, {stop.country}</span>
+              </span>
+              <span class="road-period">{stop.period}</span>
+            </div>
+
+            <h3 class="road-role">{stop.role}</h3>
+            <p class="road-org">{stop.organization}</p>
+
+            <ul class="road-bullets">
+              {stop.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="tag-row" aria-label={`Technologies at ${stop.organization}`}>
+              {stop.stack.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import { site } from '../content/site';
+---
+
+<BaseLayout
+  title={`Lane not found (404) — ${site.name}`}
+  description="The requested route does not exist on umutyildirim15.github.io."
+  canonical={`${site.url}/404`}
+>
+  <TopBar isSubpage={true} />
+  <main id="main-content" class="not-found-main">
+    <div class="container">
+      <section class="not-found-box" data-detect="route" data-depth="near" aria-labelledby="not-found-title">
+        <span class="not-found-code">EXIT 404</span>
+        <h1 id="not-found-title" class="not-found-title">Lane not found</h1>
+        <p class="not-found-text">
+          This route is outside the mapped road. Return to the main page or jump directly to the MSc thesis case study.
+        </p>
+
+        <div class="not-found-road" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="/">Back to main road</a>
+          <a class="btn-secondary" href="/thesis">Open thesis case study</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
